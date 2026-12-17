@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: payloadpuck-blocks-p1
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: blocksp1
+      POSTGRES_PASSWORD: blocksp1
+      POSTGRES_DB: blocksp1
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - blocksp1_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U blocksp1 -d blocksp1"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  blocksp1_pgdata:

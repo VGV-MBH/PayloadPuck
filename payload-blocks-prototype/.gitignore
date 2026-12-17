@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+out/
+dist/
+*.tsbuildinfo
+
+# Local env (contains a throwaway secret; still not committed)
+.env
+.env.*
+
+# Uploaded media from the seed
+media/
+
+# OS noise
+Thumbs.db
+.DS_Store

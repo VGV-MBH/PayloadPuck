@@ -1,0 +1,54 @@
+{
+  "name": "editor-puck-payload",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "V3 — Puck editor + Payload storage via @delmaredigital/payload-puck (throwaway cockpit prototype)",
+  "scripts": {
+    "build:puck-css": "tailwindcss -i \"./src/app/(frontend)/globals.css\" -o ./public/puck-editor-styles.css",
+    "dev": "set WATCHPACK_POLLING=true&& npm run build:puck-css && next dev -p 3203 --webpack",
+    "build": "npm run build:puck-css && next build --webpack",
+    "start": "next start -p 3203",
+    "payload": "payload",
+    "db:migrate": "payload migrate",
+    "db:migrate:create": "payload migrate:create",
+    "db:migrate:status": "payload migrate:status",
+    "generate:types": "payload generate:types",
+    "generate:importmap": "payload generate:importmap",
+    "seed": "payload run src/seed.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@delmaredigital/payload-puck": "0.9.6",
+    "@payloadcms/db-postgres": "3.91.0",
+    "@payloadcms/next": "3.91.0",
+    "@payloadcms/ui": "3.91.0",
+    "@puckeditor/core": "0.23.0",
+    "@tailwindcss/postcss": "^4.1.14",
+    "dotenv": "^18.0.8",
+    "graphql": "^16.11.0",
+    "next": "16.4.2",
+    "payload": "3.91.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "^4.1.14",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.14",
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "5.9.3",
+    "vitest": "^5.0.5"
+  },
+  "allowScripts": {
+    "@tailwindcss/oxide@4.1.14": true,
+    "@tailwindcss/oxide@4.3.3": true,
+    "esbuild@0.18.20": true,
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.2": true,
+    "@parcel/watcher@2.6.0": true
+  }
+}

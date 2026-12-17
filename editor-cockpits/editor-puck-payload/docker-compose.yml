@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cockpit-v3-puckpayload-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: puckv3
+      POSTGRES_PASSWORD: puckv3
+      POSTGRES_DB: puckv3
+    ports:
+      - "127.0.0.1:5436:5432"
+    volumes:
+      - cockpit_v3_puckpayload_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U puckv3 -d puckv3"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  cockpit_v3_puckpayload_pgdata:

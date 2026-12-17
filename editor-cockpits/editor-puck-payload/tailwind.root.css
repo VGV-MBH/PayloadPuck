@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+@source "./node_modules/@delmaredigital/payload-puck";
+@theme {
+  --color-border: #dfe3e8;
+  --color-muted: #f2f4f7;
+  --color-foreground: #1c1f23;
+  --color-muted-foreground: #5b6472;
+  --color-card: #ffffff;
+}

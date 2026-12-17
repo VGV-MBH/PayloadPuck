@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+media/
+public/puck-editor-styles.css
+Thumbs.db
+.DS_Store

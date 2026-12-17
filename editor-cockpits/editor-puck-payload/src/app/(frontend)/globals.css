@@ -1,0 +1,119 @@
+@import 'tailwindcss';
+
+/*
+ * ============================================================
+ *  TAILWIND-ENTRY — public UND Editor
+ * ============================================================
+ *
+ * Diese Datei ist die **einzige** Tailwind-Konfiguration. Sie wird von zwei
+ * Seiten genutzt:
+ *
+ *   1. Next.js-Build der öffentlichen Seite  →  `import './globals.css'`
+ *   2. Tailwind-CLI für das Editor-Stylesheet →  `npm run build:puck-css`
+ *
+ * Deshalb müssen die Quellen-Pfade für **beide** Wege stimmen. Tailwind löst
+ * sie **relativ zu dieser Datei** auf:
+ *
+ *   aus `src/app/(frontend)/`:
+ *     '../../src/**'              →  src/**                    ✓ eigene Komponenten
+ *     '../../../node_modules/…'   →  node_modules/…             ✓ Plugin
+ *
+ * ── Der Fehler, den das behebt ──
+ *
+ * Die Originalpfade zeigten ins Leere (`../src/**` → `src/app/src/**`,
+ * `../../node_modules/…` → `src/node_modules/…`). Deshalb fehlten **sämtliche**
+ * Plugin-Klassen im gebauten CSS (`border-border`, `max-h-[1000px]`,
+ * `rotate-180`, …). Der Plugin-`Accordion` wäre dadurch selbst bei korrekter
+ * Konfiguration **unstylt** erschienen: ohne Rahmen, ohne Chevron, dauerhaft
+ * eingeklappt.
+ *
+ * Empirisch belegt (Tailwind 4.1.14, CLI mit `-i src/app/(frontend)/globals.css`):
+ *
+ *   Plugin-Quelle                              CSS-Größe   Ergebnis
+ *   ---------------------------------------------------------------------
+ *   ../../../node_modules/…/payload-puck          28.348 B   ✓
+ *   ../../../../node_modules/…/payload-puck         7.603 B   ✗
+ *
+ * ── Zwei weitere Stolperfallen ──
+ *
+ * a) KEINE geschweiften Klammern im Muster. Ein Muster mit der Endung
+ *    `.{ts,tsx}` führt beim Tailwind-CLI zu
+ *    `Error: Invalid declaration: 'ts,tsx'`. Darum zwei Zeilen statt einer.
+ *
+ * b) KEIN rekursiver Datei-Glob auf dem Plugin-Verzeichnis. Der
+ *    Verzeichnis-Scan **ohne** Glob liefert 28.348 B mit allen Klassen; mit
+ *    Glob nur 7.603 B und damit gar keine. Offenbar stört der Glob den
+ *    rekursiven Scan des Verzeichnisses.
+ *
+ * c) KEINE At-Anweisungen in CSS-KOMMENTAREN. Tailwind liest Anweisungen auch
+ *    in Kommentartexten — ein Kommentar, der eine solche Anweisung als
+ *    Beispiel zitiert, löst denselben Fehler aus wie die echte Anweisung.
+ *    Deshalb wird hier im Kommentar bewusst nur über die Pfade gesprochen,
+ *    ohne die Anweisung zu wiederholen.
+ */
+
+/* 1. Eigene Komponenten — unsere Domänen-Widgets. */
+@source "../../src/**/*.ts";
+@source "../../src/**/*.tsx";
+
+/* 2. Das Plugin — seine Klassen stehen in `.js`-Dateien, nicht in `.tsx`. */
+@source "../../../node_modules/@delmaredigital/payload-puck";
+
+/*
+ * ============================================================
+ *  THEME-TOKENS FÜR DIE PLUGIN-KOMPONENTEN
+ * ============================================================
+ *
+ * Die Plugin-Bausteine (`Accordion`, `Button`, `Card`, `Divider` …) sind nach
+ * dem shadcn/ui-Muster gestyled und benutzen Tailwind-Theme-Namen:
+ *
+ *     bg-card            border-border        text-foreground
+ *     bg-muted           text-muted-foreground
+ *
+ * Diese Namen sind KEINE Tailwind-Standardklassen. Sie verweisen auf
+ * CSS-Variablen (`--color-card`, `--color-border`, …), die ein Tailwind-v4-
+ * Projekt **nicht automatisch** bekommt — das Plugin liefert kein eigenes
+ * Theme-CSS mit (nur `puck-dark-mode.css` für den Editor-UI, nicht für die
+ * Bausteine).
+ *
+ * Ohne diese Definitionen passiert Folgendes:
+ *   • `bg-card` erzeugt KEINE CSS-Regel → kein Hintergrund
+ *   • `border-border` erzeugt KEINE CSS-Regel → kein Rahmen
+ *   • `text-foreground` erzeugt KEINE CSS-Regel → erzwungene Standardfarbe
+ *
+ * Der Baustein rendert dann zwar, sieht aber **kaputt** aus. Das ist der
+ * Grund, warum ein ungestylter Baustein schlimmer ist als keiner.
+ *
+ * Die Werte sind an das apvn.de-Design angelehnt (Neutralgrau, Blau als
+ * Akzent) und gelten für Editor-Vorschau und öffentliche Seite gleichermaßen.
+ */
+@theme {
+  --color-card: #ffffff;
+  --color-card-foreground: #1c1f23;
+  --color-muted: #f2f4f7;
+  --color-muted-foreground: #5b6472;
+  --color-border: #dfe3e8;
+  --color-foreground: #1c1f23;
+}
+
+/*
+ * Eigenes Styling der Domänen-Widgets. Bewusst minimal: die Widgets sind
+ * inline gestylt, damit sie auch ohne Tailwind-Build korrekt aussehen.
+ * Hier stehen nur Dinge, die Inline-Style nicht kann (Pseudo-Klassen,
+ * Zustandsabhängigkeit).
+ */
+
+/* Aufklapp-Navigation der Kopfzeile (Hover/Focus) */
+li:hover > .pp-nav-dropdown,
+li:focus-within > .pp-nav-dropdown {
+  display: block !important;
+}
+
+/* Cookie-Banner ausblenden, sobald das unsichtbare Checkbox aktiv ist */
+.pp-cookie input:checked ~ .pp-cookie-bar {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}

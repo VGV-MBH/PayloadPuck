@@ -1,0 +1,36 @@
+{
+  "name": "editor-payload-native",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "V2 — polished Payload Blocks admin UI (throwaway cockpit prototype)",
+  "scripts": {
+    "dev": "set WATCHPACK_POLLING=true&& next dev -p 3202 --webpack",
+    "build": "next build --webpack",
+    "start": "next start -p 3202",
+    "payload": "payload",
+    "db:migrate": "payload migrate",
+    "db:migrate:create": "payload migrate:create",
+    "db:migrate:status": "payload migrate:status",
+    "db:reset": "payload migrate:fresh",
+    "generate:types": "payload generate:types",
+    "generate:importmap": "payload generate:importmap",
+    "seed": "payload run src/seed.ts"
+  },
+  "dependencies": {
+    "@payloadcms/db-postgres": "3.91.0",
+    "@payloadcms/next": "3.91.0",
+    "dotenv": "^18.0.8",
+    "graphql": "^16.11.0",
+    "next": "16.4.2",
+    "payload": "3.91.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "5.9.3"
+  }
+}

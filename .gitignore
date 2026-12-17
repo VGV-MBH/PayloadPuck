@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+prototype/node_modules/
+payload-blocks-prototype/node_modules/
+editor-cockpits/**/node_modules/
+
+# Throwaway prototypes (reference only, not part of the product)
+payload-blocks-prototype/.next/
+payload-blocks-prototype/media/
+payload-blocks-prototype/.env
+
+# Editor comparisons (V1/V2/V3) — separate projects, reference only
+editor-cockpits/**/.next/
+editor-cockpits/**/.env
+editor-cockpits/**/media/
+editor-cockpits/**/public/puck-editor-styles.css
+
+
+# Build output
+.next/
+out/
+dist/
+*.tsbuildinfo
+
+# Secrets & local env
+.env
+.env.*
+!.env.example
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+
+# Logs & OS noise
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Test output
+coverage/
